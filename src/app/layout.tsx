@@ -64,7 +64,7 @@ const jsonLd = {
   description:
     "Production-grade computer vision systems for logistics, agriculture, retail, manufacturing, and satellite intelligence.",
   founder: { "@type": "Person", name: "Ronit Kumar" },
-  email: "hello@nmrsk.ai",
+  email: "ronitkataria450@gmail.com",
 };
 
 export default function RootLayout({

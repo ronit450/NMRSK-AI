@@ -5,7 +5,7 @@ import { Mail, MapPin, Github, Linkedin, Twitter } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 
 const inputClass =
-  "rounded-[10px] border border-white/10 bg-white/4 px-4 py-[13px] font-body text-sm text-white outline-none transition-colors duration-200 placeholder:text-white/30 focus-visible:border-cyan-400";
+  "rounded-[10px] border border-white/10 bg-white/4 px-5 py-4 font-body text-[15px] text-white outline-none transition-colors duration-200 placeholder:text-white/30 focus-visible:border-cyan-400";
 
 export function Contact() {
   const [sent, setSent] = useState(false);
@@ -28,7 +28,7 @@ export function Contact() {
             <div className="flex flex-col gap-4">
               <div className="flex items-center gap-3">
                 <Mail size={18} className="text-cyan-500" aria-hidden="true" />
-                <span className="font-body text-sm text-white/50">hello@nmrsk.ai</span>
+                <span className="font-body text-sm text-white/50">ronitkataria450@gmail.com</span>
               </div>
               <div className="flex items-center gap-3">
                 <MapPin size={18} className="text-cyan-500" aria-hidden="true" />
@@ -100,7 +100,7 @@ export function Contact() {
             </div>
             <button
               type="submit"
-              className="rounded-[10px] bg-cyan-500 px-7 py-[13px] text-center font-heading text-[15px] font-semibold text-white transition-all duration-[250ms] hover:-translate-y-px hover:bg-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+              className="rounded-[10px] bg-cyan-500 px-5 py-4 text-center font-heading text-[15px] font-semibold text-white transition-all duration-[250ms] hover:-translate-y-px hover:bg-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
             >
               {sent ? "Message sent — thank you!" : "Send Message"}
             </button>

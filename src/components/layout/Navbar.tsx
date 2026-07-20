@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/data/site-content";
@@ -9,19 +10,14 @@ import { cn } from "@/lib/utils";
 function Logo({ solid }: { solid: boolean }) {
   return (
     <a href="#" className="flex items-center gap-2.5" aria-label="NMRSK AI home">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="#06B6D4" />
-        <path
-          d="M7 22V10l5 6 5-6 5 6 3-3.5"
-          stroke="white"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-        />
-        <circle cx="7" cy="10" r="2" fill="white" opacity="0.5" />
-        <circle cx="25" cy="12.5" r="2" fill="white" opacity="0.5" />
-      </svg>
+      <Image
+        src={solid ? "/images/logo/icon-on-light.png" : "/images/logo/icon-on-dark.png"}
+        alt=""
+        width={235}
+        height={296}
+        priority
+        className="h-9 w-auto"
+      />
       <span
         className={cn(
           "font-heading text-[19px] font-extrabold tracking-[-0.5px] transition-colors duration-300",

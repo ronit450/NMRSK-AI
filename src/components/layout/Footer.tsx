@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { footerLinks } from "@/data/site-content";
 
 function FooterColumn({ title, items }: { title: string; items: string[] }) {
@@ -24,19 +25,7 @@ export function Footer() {
         <div className="mb-10 grid grid-cols-2 gap-10 md:grid-cols-5">
           <div className="col-span-2">
             <div className="mb-4 flex items-center gap-2.5">
-              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <rect width="32" height="32" rx="8" fill="#06B6D4" />
-                <path
-                  d="M7 22V10l5 6 5-6 5 6 3-3.5"
-                  stroke="white"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                />
-                <circle cx="7" cy="10" r="2" fill="white" opacity="0.5" />
-                <circle cx="25" cy="12.5" r="2" fill="white" opacity="0.5" />
-              </svg>
+              <Image src="/images/logo/icon-on-dark.png" alt="" width={235} height={296} className="h-7 w-auto" />
               <span className="font-heading text-base font-bold text-white">
                 NMRSK <span className="font-normal opacity-40">AI</span>
               </span>

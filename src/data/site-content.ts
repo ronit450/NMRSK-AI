@@ -222,8 +222,6 @@ export const techStack = [
   { name: "MLflow", desc: "Experiment tracking & registry" },
 ];
 
-export const trustLogos = ["AgriVision Co", "UrbanFlow", "RetailEdge", "ManuTech", "LogiSense"];
-
 export type Testimonial = {
   quote: string;
   name: string;
@@ -281,11 +279,73 @@ export const faqs: Faq[] = [
   { q: "How is pricing structured?", a: "Fixed project pricing for defined scopes. No per-seat fees, no usage surprises. You own the models and IP at the end of every engagement." },
 ];
 
-export const heroStats = [
-  { value: "50+", label: "CV Models Deployed" },
-  { value: "10M+", label: "Frames Processed Daily" },
-  { value: "99.4%", label: "Detection Accuracy" },
-  { value: "6", label: "Industries Served" },
+export type HeroScene = {
+  img: string;
+  tab: string;
+  headline: [string, string];
+  sub: string;
+  desc: string;
+  icon: string;
+  card: {
+    title: string;
+    value: string;
+    spark: number[];
+    confidence: string;
+    delta: string;
+    rows: { color: string; label: string; value: string }[];
+    legend: { color: string; label: string; dash?: boolean }[];
+  };
+};
+
+export const heroScenes: HeroScene[] = [
+  { img: "/images/hero/agriculture.png", tab: "Agriculture",
+    headline: ["Agriculture", "Intelligence"], sub: "for Canopy Analysis.",
+    desc: "AI-powered tree crown detection, crop monitoring, and health classification from aerial and satellite imagery.",
+    icon: "M12 22V12M8 18l4-6 4 6M6 22l6-10 6 10",
+    card: { title: "Detected Trees", value: "324",
+      spark: [40, 65, 45, 80, 60, 95, 75, 100, 85, 90], confidence: "98.6%", delta: "↑ 1.7%",
+      rows: [{ color: "#22c55e", label: "Healthy", value: "311" }, { color: "#f59e0b", label: "Diseased", value: "13" }],
+      legend: [{ color: "#22c55e", label: "Detected" }, { color: "rgba(6,182,212,0.5)", label: "Uncertain", dash: true }, { color: "#f59e0b", label: "Diseased" }] } },
+  { img: "/images/hero/logistics.png", tab: "Logistics",
+    headline: ["Logistics", "Intelligence"], sub: "for Warehouse Operations.",
+    desc: "Real-time object detection, counting, and tracking across warehouse and distribution environments.",
+    icon: "M3 8l9-5 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v9",
+    card: { title: "Objects Detected", value: "847",
+      spark: [30, 55, 70, 65, 85, 75, 90, 95, 80, 88], confidence: "99.2%", delta: "↑ 0.8%",
+      rows: [{ color: "#22c55e", label: "Workers", value: "12" }, { color: "#06B6D4", label: "Forklifts", value: "8" }],
+      legend: [{ color: "#22c55e", label: "Personnel" }, { color: "#06B6D4", label: "Vehicles" }, { color: "#f59e0b", label: "Pallets" }] } },
+  { img: "/images/hero/satellite.png", tab: "Satellite",
+    headline: ["Satellite", "Intelligence"], sub: "for Object Detection.",
+    desc: "High-resolution satellite imagery analysis for defense, infrastructure, and environmental monitoring.",
+    icon: "M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v4M12 18v4M2 12h4M18 12h4",
+    card: { title: "Detected Objects", value: "32",
+      spark: [20, 35, 50, 45, 70, 60, 80, 75, 85, 90], confidence: "99.1%", delta: "↑ 2.3%",
+      rows: [{ color: "#22c55e", label: "Civilian", value: "24" }, { color: "#f59e0b", label: "Military", value: "8" }],
+      legend: [{ color: "#22c55e", label: "Aircraft" }, { color: "#06B6D4", label: "Vessels" }, { color: "#f59e0b", label: "Structures" }] } },
+  { img: "/images/hero/manufacturing.png", tab: "Manufacturing",
+    headline: ["Manufacturing", "Intelligence"], sub: "for Quality Control.",
+    desc: "Automated defect detection and quality inspection on production lines at full speed.",
+    icon: "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6",
+    card: { title: "Defects Found", value: "47",
+      spark: [90, 85, 70, 60, 45, 50, 35, 30, 25, 20], confidence: "99.4%", delta: "↑ 1.2%",
+      rows: [{ color: "#ef4444", label: "Critical", value: "3" }, { color: "#f59e0b", label: "Minor", value: "44" }],
+      legend: [{ color: "#ef4444", label: "Critical" }, { color: "#f59e0b", label: "Minor" }, { color: "#22c55e", label: "Passed" }] } },
+  { img: "/images/hero/traffic.png", tab: "Traffic",
+    headline: ["Traffic", "Intelligence"], sub: "for Urban Mobility.",
+    desc: "Vehicle and pedestrian tracking, speed estimation, and incident detection across camera feeds.",
+    icon: "M19 17H5V9l2-4h10l2 4v8zM7 17v2M17 17v2M7 13h2M15 13h2",
+    card: { title: "Vehicles Tracked", value: "186",
+      spark: [45, 60, 55, 75, 80, 70, 90, 85, 95, 88], confidence: "97.8%", delta: "↑ 0.5%",
+      rows: [{ color: "#06B6D4", label: "Pedestrians", value: "43" }, { color: "#f59e0b", label: "Violations", value: "7" }],
+      legend: [{ color: "#06B6D4", label: "Cars" }, { color: "#22c55e", label: "Buses" }, { color: "#f59e0b", label: "Trucks" }] } },
+  { img: "/images/hero/document-ai.png", tab: "Document AI",
+    headline: ["Document", "Intelligence"], sub: "for Data Extraction.",
+    desc: "Automated document processing, OCR, and structured data extraction from invoices and forms.",
+    icon: "M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zM14 2v6h6M8 13h8M8 17h8M8 9h2",
+    card: { title: "Fields Extracted", value: "28",
+      spark: [50, 65, 70, 80, 75, 85, 90, 88, 92, 95], confidence: "99.7%", delta: "↑ 0.3%",
+      rows: [{ color: "#22c55e", label: "Invoices", value: "156" }, { color: "#06B6D4", label: "Processing", value: "2.3s" }],
+      legend: [{ color: "#22c55e", label: "Text" }, { color: "#06B6D4", label: "Numbers" }, { color: "#f59e0b", label: "Dates" }] } },
 ];
 
 export const navLinks = [
