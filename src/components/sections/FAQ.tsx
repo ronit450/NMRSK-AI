@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export function FAQ() {
   return (
     <Reveal className="mx-auto max-w-3xl px-6 pb-24 md:px-10">
-      <div className="mb-4 font-body text-[11px] font-semibold tracking-[2px] text-cyan-500 uppercase">
+      <div className="mb-4 font-body text-xs font-semibold tracking-[2px] text-cyan-600 uppercase">
         FAQ
       </div>
       <h2 className="m-0 mb-10 font-heading text-[clamp(28px,3.5vw,44px)] leading-[1.1] font-extrabold tracking-[-1px] text-gray-900">

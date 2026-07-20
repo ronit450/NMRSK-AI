@@ -1,12 +1,13 @@
 import { solutionCards } from "@/data/site-content";
 import { CapabilityCard } from "@/components/ui/CapabilityCard";
 import { Reveal } from "@/components/ui/Reveal";
+import { Stagger, StaggerItem } from "@/components/ui/Stagger";
 
 export function Solutions() {
   return (
     <div id="solutions">
       <Reveal className="mx-auto max-w-5xl px-6 pt-20 pb-10 md:px-10">
-        <div className="mb-4 font-body text-[11px] font-semibold tracking-[2px] text-cyan-500 uppercase">
+        <div className="mb-4 font-body text-xs font-semibold tracking-[2px] text-cyan-600 uppercase">
           What We Build
         </div>
         <h2 className="m-0 font-heading text-[clamp(32px,4.5vw,52px)] leading-[1.1] font-extrabold tracking-[-1.5px] text-gray-900">
@@ -20,18 +21,19 @@ export function Solutions() {
         </p>
       </Reveal>
       <Reveal delay={0.1} className="mx-auto max-w-5xl px-6 pt-5 pb-20 md:px-10">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {solutionCards.map((sol) => (
-            <CapabilityCard
-              key={sol.title}
-              title={sol.title}
-              sub={sol.sub}
-              image={sol.img}
-              tags={sol.tags}
-              aspect="video"
-            />
+            <StaggerItem key={sol.title} className="h-full">
+              <CapabilityCard
+                title={sol.title}
+                sub={sol.sub}
+                image={sol.img}
+                tags={sol.tags}
+                aspect="video"
+              />
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </Reveal>
     </div>
   );

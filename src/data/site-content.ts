@@ -44,13 +44,34 @@ export type SentinelCase = {
   label1: string;
   stat2: string;
   label2: string;
+  details?: CaseDetail;
 };
 
 export const sentinelCases: SentinelCase[] = [
-  { industry: "Defense", title: "Aircraft Detection Pipeline", challenge: "Automated detection and counting of military and civilian aircraft across airfields using Sentinel-2 70m optical imagery.", stat1: "99.1%", label1: "detection accuracy", stat2: "32", label2: "objects per scene" },
-  { industry: "Disaster Response", title: "Building Damage Assessment", challenge: "Post-earthquake damage classification across 2,800+ buildings using pre/post Sentinel imagery and SAR coherence analysis.", stat1: "2,843", label1: "buildings classified", stat2: "< 6hrs", label2: "from event to report" },
-  { industry: "Infrastructure", title: "Road Network Extraction", challenge: "Extracted and classified 245km of road network from Sentinel data for rural planning where no maps existed.", stat1: "245km", label1: "roads mapped", stat2: "98.7%", label2: "extraction confidence" },
-  { industry: "Environment", title: "Land Cover Monitoring", challenge: "Continuous 12-class land cover classification for deforestation tracking and agricultural boundary detection.", stat1: "12", label1: "land cover classes", stat2: "5-day", label2: "monitoring cycle" },
+  { industry: "Defense", title: "Aircraft Detection Pipeline", challenge: "Automated detection and counting of military and civilian aircraft across airfields using Sentinel-2 70m optical imagery.", stat1: "99.1%", label1: "detection accuracy", stat2: "32", label2: "objects per scene",
+    details: { img: "/images/sentinel-aircraft-detection.png",
+      challenge: "A defense research institute needed automated detection and counting of military and civilian aircraft across multiple airfields from satellite imagery. Manual review of hundreds of high-res tiles was taking analysts days per report.",
+      solution: "We built a custom YOLOv8-based detection model fine-tuned on Sentinel-2 optical imagery with 70cm resolution. The pipeline tiles large scenes, runs batch inference on GPU, applies NMS, and outputs georeferenced GeoJSON with confidence scores. Analysts now get results in minutes.",
+      stack: ["YOLOv8", "Sentinel-2", "GeoJSON", "ONNX", "Python", "PostGIS"],
+      results: [{ val: "99.1%", label: "Detection accuracy" }, { val: "32", label: "Objects per scene" }, { val: "< 5min", label: "Per tile processing" }] } },
+  { industry: "Disaster Response", title: "Building Damage Assessment", challenge: "Post-earthquake damage classification across 2,800+ buildings using pre/post Sentinel imagery and SAR coherence analysis.", stat1: "2,843", label1: "buildings classified", stat2: "< 6hrs", label2: "from event to report",
+    details: { img: "/images/sentinel-building-damage.png",
+      challenge: "After a major earthquake, humanitarian teams needed rapid structural damage classification across an entire city — thousands of buildings, no time for ground surveys, and cloud cover blocking optical imagery.",
+      solution: "We combined Sentinel-1 SAR coherence analysis (works through clouds) with pre/post-event Sentinel-2 optical change detection. A U-Net segmentation model classified damage into 4 severity levels. The full pipeline ran end-to-end in under 6 hours from event.",
+      stack: ["U-Net", "Sentinel-1 SAR", "Sentinel-2", "Coherence Analysis", "GDAL", "PyTorch"],
+      results: [{ val: "2,843", label: "Buildings classified" }, { val: "< 6hrs", label: "Event to report" }, { val: "4", label: "Damage severity levels" }] } },
+  { industry: "Infrastructure", title: "Road Network Extraction", challenge: "Extracted and classified 245km of road network from Sentinel data for rural planning where no maps existed.", stat1: "245km", label1: "roads mapped", stat2: "98.7%", label2: "extraction confidence",
+    details: { img: "/images/sentinel-road-extraction.png",
+      challenge: "A rural development agency needed road network maps for regions with zero existing cartographic data. Traditional surveying would take months and cost hundreds of thousands.",
+      solution: "We trained a DeepLabV3+ segmentation model on Sentinel-2 multispectral imagery to extract and classify road segments. Post-processing vectorized the raster masks into a topologically connected network graph, exported as shapefiles for GIS integration.",
+      stack: ["DeepLabV3+", "Sentinel-2", "Shapefile", "NetworkX", "QGIS", "TensorRT"],
+      results: [{ val: "245km", label: "Roads mapped" }, { val: "98.7%", label: "Extraction confidence" }, { val: "3 classes", label: "Road types" }] } },
+  { industry: "Environment", title: "Land Cover Monitoring", challenge: "Continuous 12-class land cover classification for deforestation tracking and agricultural boundary detection.", stat1: "12", label1: "land cover classes", stat2: "5-day", label2: "monitoring cycle",
+    details: { img: "/images/sentinel-land-cover.png",
+      challenge: "An environmental agency needed continuous, automated land cover classification to track deforestation, agricultural expansion, and urban sprawl across a 50,000 km² region.",
+      solution: "We built a multi-temporal classification pipeline using Sentinel-2 13-band spectral data with a Random Forest + CNN ensemble. The system ingests new imagery every 5 days, classifies into 12 land cover types, and flags significant changes via automated alerts.",
+      stack: ["CNN Ensemble", "Random Forest", "Sentinel-2", "NDVI", "Google Earth Engine", "Dash"],
+      results: [{ val: "12", label: "Land cover classes" }, { val: "5-day", label: "Monitoring cycle" }, { val: "50K km²", label: "Coverage area" }] } },
 ];
 
 export type Industry = {
@@ -69,6 +90,14 @@ export const industries: Industry[] = [
   { name: "Industrial", desc: "Structural integrity, predictive maintenance, safety zone enforcement, and asset tracking.", num: "06", img: "/images/sentinel-building-damage.png" },
 ];
 
+export type CaseDetail = {
+  img: string;
+  challenge: string;
+  solution: string;
+  stack: string[];
+  results: { val: string; label: string }[];
+};
+
 export type CaseStudy = {
   industry: string;
   title: string;
@@ -76,15 +105,46 @@ export type CaseStudy = {
   stat: string;
   statLabel: string;
   span: number;
+  details?: CaseDetail;
 };
 
 export const caseStudies: CaseStudy[] = [
-  { industry: "Logistics", title: "Inventory Verification", challenge: "Manual warehouse counting consumed 40+ hours weekly with 12% error rates across 3 distribution facilities.", stat: "40hrs → 0", statLabel: "weekly labor saved", span: 7 },
-  { industry: "Agriculture", title: "Tree Crown Detection", challenge: "Forest surveys required expensive manual aerial analysis with limited coverage.", stat: "10,000+", statLabel: "trees mapped", span: 5 },
-  { industry: "Retail", title: "Multi-Camera Tracking", challenge: "No unified view of customer journeys across multiple retail locations.", stat: "50+", statLabel: "camera feeds unified", span: 5 },
-  { industry: "Manufacturing", title: "Defect Detection Pipeline", challenge: "Inventory discrepancies causing $2M in annual losses with no real-time visual QC.", stat: "99.4%", statLabel: "accuracy rate", span: 7 },
-  { industry: "Insurance", title: "OCR Pipeline", challenge: "Document processing bottleneck slowing claims by 5 business days.", stat: "95%", statLabel: "extraction accuracy", span: 6 },
-  { industry: "Smart Cities", title: "Traffic Intelligence", challenge: "No data-driven traffic management across busy intersections.", stat: "3×", statLabel: "faster response time", span: 6 },
+  { industry: "Logistics", title: "Inventory Verification", challenge: "Manual warehouse counting consumed 40+ hours weekly with 12% error rates across 3 distribution facilities.", stat: "40hrs → 0", statLabel: "weekly labor saved", span: 7,
+    details: { img: "/images/sol-inventory.png",
+      challenge: "A logistics company with 3 distribution facilities was spending 40+ hours per week on manual warehouse counting, with error rates above 12%. Discrepancies caused shipping delays and inventory write-offs.",
+      solution: "We deployed overhead cameras with a custom YOLOv8 counting model trained on their specific SKU types. The system performs continuous inventory verification, flags discrepancies in real-time, and integrates with their WMS via REST API.",
+      stack: ["YOLOv8", "OpenCV", "FastAPI", "PostgreSQL", "Docker", "RTSP"],
+      results: [{ val: "40hrs → 0", label: "Weekly labor saved" }, { val: "99.2%", label: "Counting accuracy" }, { val: "$180K", label: "Annual savings" }] } },
+  { industry: "Agriculture", title: "Tree Crown Detection", challenge: "Forest surveys required expensive manual aerial analysis with limited coverage.", stat: "10,000+", statLabel: "trees mapped", span: 5,
+    details: { img: "/images/sentinel-land-cover.png",
+      challenge: "Forest surveys required expensive manual aerial analysis with limited coverage. A forestry company needed accurate tree counts and health assessments across 2,000 hectares.",
+      solution: "We trained an instance segmentation model on high-res drone orthomosaics to detect individual tree crowns, estimate canopy area, and classify health status using NDVI spectral analysis. Results delivered as interactive GIS layers.",
+      stack: ["Mask R-CNN", "Drone Imagery", "NDVI", "QGIS", "PyTorch", "Rasterio"],
+      results: [{ val: "10,000+", label: "Trees mapped" }, { val: "2,000ha", label: "Area covered" }, { val: "96.8%", label: "Detection rate" }] } },
+  { industry: "Retail", title: "Multi-Camera Tracking", challenge: "No unified view of customer journeys across multiple retail locations.", stat: "50+", statLabel: "camera feeds unified", span: 5,
+    details: { img: "/images/sol-tracking.png",
+      challenge: "A retail chain had no unified view of customer journeys across their stores. Each camera operated independently with no cross-camera identity linkage or behavioral analytics.",
+      solution: "We built a multi-camera tracking system using ByteTrack for within-camera tracking and a custom Re-ID embedding model for cross-camera association. The system produces unified customer journey maps, dwell time heatmaps, and zone analytics.",
+      stack: ["ByteTrack", "Re-ID CNN", "FastAPI", "Redis", "React Dashboard", "RTSP"],
+      results: [{ val: "50+", label: "Camera feeds unified" }, { val: "98.1%", label: "Re-ID accuracy" }, { val: "Real-time", label: "Processing" }] } },
+  { industry: "Manufacturing", title: "Defect Detection Pipeline", challenge: "Inventory discrepancies causing $2M in annual losses with no real-time visual QC.", stat: "99.4%", statLabel: "accuracy rate", span: 7,
+    details: { img: "/images/sol-manufacturing.png",
+      challenge: "A manufacturing plant was losing $2M annually due to undetected product defects. Manual QC inspectors could only sample 15% of output, missing critical defects on the production line.",
+      solution: "We installed high-speed line-scan cameras and trained an anomaly detection model using a combination of supervised classification and unsupervised autoencoders. The system inspects 100% of output at line speed with heatmap overlay for defect localization.",
+      stack: ["EfficientNet", "Autoencoder", "TensorRT", "Line-scan Cameras", "MQTT", "Grafana"],
+      results: [{ val: "99.4%", label: "Accuracy rate" }, { val: "100%", label: "Inspection coverage" }, { val: "$2M", label: "Loss prevented" }] } },
+  { industry: "Insurance", title: "OCR Pipeline", challenge: "Document processing bottleneck slowing claims by 5 business days.", stat: "95%", statLabel: "extraction accuracy", span: 6,
+    details: { img: "/images/sol-ocr.png",
+      challenge: "An insurance company's claims processing was bottlenecked by manual document review — extracting data from handwritten forms, receipts, and medical records added 5 business days to every claim.",
+      solution: "We built a multi-stage OCR pipeline: document classification (CNN), layout analysis (LayoutLMv3), text extraction (PaddleOCR), and entity extraction (fine-tuned NER). Outputs structured JSON that integrates directly with their claims management system.",
+      stack: ["PaddleOCR", "LayoutLMv3", "NER", "FastAPI", "AWS Lambda", "S3"],
+      results: [{ val: "95%", label: "Extraction accuracy" }, { val: "5 days", label: "Faster processing" }, { val: "10K+", label: "Docs processed/month" }] } },
+  { industry: "Smart Cities", title: "Traffic Intelligence", challenge: "No data-driven traffic management across busy intersections.", stat: "3×", statLabel: "faster response time", span: 6,
+    details: { img: "/images/sol-traffic.png",
+      challenge: "A city transport department had no data-driven traffic management. Incident detection relied on citizen reports, and signal timing was static — causing congestion and delayed emergency response.",
+      solution: "We deployed CV models on existing intersection cameras for vehicle detection, speed estimation, and trajectory analysis. The system detects incidents (accidents, stalled vehicles, wrong-way drivers) in real-time and feeds data to an adaptive signal control system.",
+      stack: ["YOLOv8", "DeepSORT", "Speed Estimation", "Jetson AGX", "MQTT", "Kafka"],
+      results: [{ val: "3×", label: "Faster response" }, { val: "12", label: "Intersections" }, { val: "24/7", label: "Automated monitoring" }] } },
 ];
 
 export const techStack = [

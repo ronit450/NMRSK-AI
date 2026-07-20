@@ -1,43 +1,47 @@
+import { Check, X } from "lucide-react";
 import { whyUs } from "@/data/site-content";
 import { Reveal } from "@/components/ui/Reveal";
+import { Stagger, StaggerItem } from "@/components/ui/Stagger";
 
 export function WhyUs() {
   return (
-    <div className="border-y border-black/4 bg-slate-50 px-6 py-20 md:px-10">
+    <div className="bg-navy px-6 py-20 md:px-10">
       <Reveal className="mx-auto max-w-5xl">
-        <div className="mb-4 font-body text-[11px] font-semibold tracking-[2px] text-cyan-500 uppercase">
+        <div className="mb-4 font-body text-xs font-semibold tracking-[2px] text-cyan-400 uppercase">
           Why NMRSK AI
         </div>
-        <h2 className="m-0 mb-12 font-heading text-[clamp(28px,3.5vw,44px)] leading-[1.1] font-extrabold tracking-[-1px] text-gray-900">
-          Not another <span className="text-slate-400">proof-of-concept shop.</span>
+        <h2 className="m-0 mb-12 font-heading text-[clamp(28px,3.5vw,44px)] leading-[1.1] font-extrabold tracking-[-1px] text-white">
+          Not another <span className="text-white/40">proof-of-concept shop.</span>
         </h2>
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl bg-black/6 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
           {whyUs.map((w) => (
-            <div key={w.label} className="bg-white p-7">
-              <div className="mb-1 font-heading text-[15px] font-bold text-gray-900">
-                {w.label}
-              </div>
-              <div className="mt-3 flex gap-6">
-                <div>
-                  <div className="mb-1.5 font-body text-[10px] font-medium tracking-wide text-slate-400 uppercase">
-                    Others
+            <StaggerItem key={w.label} className="h-full">
+              <div className="h-full bg-navy-2 p-7">
+                <div className="mb-4 font-heading text-[15px] font-bold text-white">{w.label}</div>
+                <div className="space-y-3.5">
+                  <div className="flex items-start gap-2.5">
+                    <X size={14} className="mt-0.5 shrink-0 text-red-400/90" aria-hidden="true" />
+                    <div>
+                      <div className="mb-1 font-body text-xs font-medium tracking-wide text-slate-500 uppercase">
+                        Others
+                      </div>
+                      <div className="font-body text-[13px] leading-snug text-slate-400">{w.others}</div>
+                    </div>
                   </div>
-                  <div className="font-body text-[13px] leading-snug text-slate-300">
-                    {w.others}
+                  <div className="flex items-start gap-2.5">
+                    <Check size={14} className="mt-0.5 shrink-0 text-cyan-400" aria-hidden="true" />
+                    <div>
+                      <div className="mb-1 font-body text-xs font-medium tracking-wide text-cyan-400 uppercase">
+                        NMRSK AI
+                      </div>
+                      <div className="font-body text-[13px] leading-snug font-medium text-white">{w.us}</div>
+                    </div>
                   </div>
                 </div>
-                <div>
-                  <div className="mb-1.5 font-body text-[10px] font-medium tracking-wide text-cyan-500 uppercase">
-                    NMRSK AI
-                  </div>
-                  <div className="font-body text-[13px] leading-snug font-medium text-gray-900">
-                    {w.us}
-                  </div>
-                </div>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </Reveal>
     </div>
   );

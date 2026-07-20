@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navLinks } from "@/data/site-content";
@@ -37,11 +37,28 @@ function Logo({ solid }: { solid: boolean }) {
 export function Navbar() {
   const [solid, setSolid] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { scrollY } = useScroll();
+  const [active, setActive] = useState<string>("");
+  const { scrollY, scrollYProgress } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setSolid(latest > 80);
   });
+
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        });
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    navLinks.forEach((l) => {
+      const el = document.getElementById(l.href.slice(1));
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
 
   return (
     <nav
@@ -59,8 +76,9 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               className={cn(
-                "font-body text-[13px] font-medium opacity-60 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-sm",
-                solid ? "text-gray-900" : "text-white"
+                "font-body text-[13px] font-medium transition-all duration-200 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 rounded-sm",
+                solid ? "text-gray-900" : "text-white",
+                active === link.href ? "opacity-100 !text-cyan-600" : "opacity-60"
               )}
             >
               {link.label}
@@ -119,6 +137,12 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <motion.div
+        style={{ scaleX: scrollYProgress }}
+        className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-cyan-500"
+        aria-hidden="true"
+      />
     </nav>
   );
 }

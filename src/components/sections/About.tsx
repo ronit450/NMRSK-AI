@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export function About() {
   return (
     <Reveal id="about" className="mx-auto max-w-5xl px-6 py-20 md:px-10 md:py-24">
-      <div className="mb-8 font-body text-[11px] font-semibold tracking-[2px] text-cyan-500 uppercase">
+      <div className="mb-8 font-body text-xs font-semibold tracking-[2px] text-cyan-600 uppercase">
         About the Founder
       </div>
       <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[360px_1fr] md:gap-15">

@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { heroStats } from "@/data/site-content";
 import { Counter } from "@/components/ui/Counter";
+import { WordReveal } from "@/components/ui/WordReveal";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 export function Hero() {
   return (
@@ -88,7 +90,7 @@ export function Hero() {
 
       <div className="px-10 pt-12 pb-3 text-center">
         <h1 className="m-0 font-heading text-[clamp(36px,5.5vw,72px)] leading-[1.05] font-extrabold tracking-[-2.5px] text-white">
-          Vision Intelligence
+          <WordReveal text="Vision Intelligence" />
         </h1>
         <p className="mt-2 font-heading text-[clamp(16px,2vw,24px)] leading-[1.3] font-light tracking-wide text-white/40">
           for Real-World Decisions
@@ -96,18 +98,22 @@ export function Hero() {
       </div>
 
       <div className="flex flex-wrap justify-center gap-4 py-7">
-        <a
-          href="#cases"
-          className="rounded-[10px] bg-cyan-500 px-8 py-[13px] font-heading text-[15px] font-semibold text-white transition-all duration-[250ms] hover:-translate-y-0.5 hover:bg-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
-        >
-          See Our Work
-        </a>
-        <a
-          href="#solutions"
-          className="rounded-[10px] border border-white/12 bg-white/6 px-8 py-[13px] font-heading text-[15px] font-semibold text-white/70 transition-all duration-[250ms] hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-        >
-          Learn More
-        </a>
+        <Magnetic>
+          <a
+            href="#cases"
+            className="rounded-[10px] bg-cyan-500 px-8 py-[13px] font-heading text-[15px] font-semibold text-white transition-all duration-[250ms] hover:-translate-y-0.5 hover:bg-amber-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+          >
+            See Our Work
+          </a>
+        </Magnetic>
+        <Magnetic>
+          <a
+            href="#solutions"
+            className="rounded-[10px] border border-white/12 bg-white/6 px-8 py-[13px] font-heading text-[15px] font-semibold text-white/70 transition-all duration-[250ms] hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+          >
+            Learn More
+          </a>
+        </Magnetic>
       </div>
 
       <div className="flex flex-wrap justify-center gap-8 py-8 sm:gap-12">

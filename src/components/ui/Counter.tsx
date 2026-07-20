@@ -8,6 +8,7 @@ export function Counter({ value, className }: { value: string; className?: strin
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.5 });
   const [display, setDisplay] = useState(value);
+  const [flash, setFlash] = useState(false);
   const match = value.match(/[\d,]+\.?\d*/);
 
   useEffect(() => {
@@ -27,13 +28,20 @@ export function Counter({ value, className }: { value: string; className?: strin
         const formatted = hasCommas ? Number(num).toLocaleString("en-US") : num;
         setDisplay(`${prefix}${formatted}${suffix}`);
       },
+      onComplete() {
+        setFlash(true);
+        setTimeout(() => setFlash(false), 450);
+      },
     });
     return () => controls.stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isInView]);
 
   return (
-    <span ref={ref} className={className}>
+    <span
+      ref={ref}
+      className={`${className ?? ""} transition-colors duration-300 ${flash ? "text-amber-500" : ""}`}
+    >
       {match ? display : value}
     </span>
   );
