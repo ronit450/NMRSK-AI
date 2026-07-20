@@ -1,9 +1,16 @@
+"use client";
+
+import { useState } from "react";
 import { solutionCards } from "@/data/site-content";
 import { CapabilityCard } from "@/components/ui/CapabilityCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { Stagger, StaggerItem } from "@/components/ui/Stagger";
+import { DetailModal } from "@/components/ui/DetailModal";
 
 export function Solutions() {
+  const [active, setActive] = useState<number | null>(null);
+  const activeSol = active !== null ? solutionCards[active] : null;
+
   return (
     <div id="solutions">
       <Reveal className="mx-auto max-w-5xl px-6 pt-20 pb-10 md:px-10">
@@ -22,19 +29,33 @@ export function Solutions() {
       </Reveal>
       <Reveal delay={0.1} className="mx-auto max-w-5xl px-6 pt-5 pb-20 md:px-10">
         <Stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {solutionCards.map((sol) => (
+          {solutionCards.map((sol, i) => (
             <StaggerItem key={sol.title} className="h-full">
-              <CapabilityCard
-                title={sol.title}
-                sub={sol.sub}
-                image={sol.img}
-                tags={sol.tags}
-                aspect="video"
-              />
+              <button
+                type="button"
+                onClick={() => sol.details && setActive(i)}
+                aria-haspopup={sol.details ? "dialog" : undefined}
+                className="block h-full w-full cursor-pointer rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2"
+              >
+                <CapabilityCard
+                  title={sol.title}
+                  sub={sol.sub}
+                  image={sol.img}
+                  tags={sol.tags}
+                  aspect="video"
+                />
+              </button>
             </StaggerItem>
           ))}
         </Stagger>
       </Reveal>
+      <DetailModal
+        open={active !== null}
+        title={activeSol?.title ?? ""}
+        industry={activeSol?.category ?? ""}
+        detail={activeSol?.details}
+        onClose={() => setActive(null)}
+      />
     </div>
   );
 }

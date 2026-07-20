@@ -3,30 +3,94 @@ export type SolutionCard = {
   sub: string;
   img: string;
   tags: string[];
+  category: string;
+  details?: CaseDetail;
 };
 
 export const solutionCards: SolutionCard[] = [
-  { title: "Inventory Automation", sub: "Real-time counting · 247 items detected", img: "/images/sol-inventory.png", tags: ["YOLO", "Counting", "99.2%"] },
-  { title: "Traffic Analytics", sub: "Vehicle tracking · Speed estimation", img: "/images/sol-traffic.png", tags: ["ByteTrack", "Flow Analysis", "Re-ID"] },
-  { title: "Manufacturing QC", sub: "Defect detection · 1,245 inspected", img: "/images/sol-manufacturing.png", tags: ["Anomaly", "Heatmaps", "99.5%"] },
-  { title: "OCR & Document AI", sub: "Data extraction · 0.42s processing", img: "/images/sol-ocr.png", tags: ["PaddleOCR", "LayoutLM", "99.3%"] },
-  { title: "Retail Intelligence", sub: "Shelf analytics · Stock monitoring", img: "/images/sol-retail.png", tags: ["Planogram", "Compliance", "96.4%"] },
-  { title: "Multi-Object Tracking", sub: "67 objects · 98.1% accuracy", img: "/images/sol-tracking.png", tags: ["DeepSORT", "Re-ID", "Trajectories"] },
+  { title: "Inventory Automation", sub: "Real-time counting · 247 items detected", img: "/images/sol-inventory.png", tags: ["YOLO", "Counting", "99.2%"], category: "Logistics",
+    details: { img: "/images/sol-inventory.png",
+      challenge: "Manual stock counts are slow, error-prone, and can't keep pace with a high-throughput warehouse — driving shipping delays and costly inventory write-offs.",
+      solution: "We deploy overhead and fixed cameras running a YOLO counting model trained on your specific SKUs. It produces continuous, real-time counts and syncs discrepancies straight into your WMS via API.",
+      stack: ["YOLOv8", "Counting", "OpenCV", "FastAPI", "RTSP"],
+      results: [{ val: "247", label: "Items detected/frame" }, { val: "99.2%", label: "Counting accuracy" }, { val: "Real-time", label: "Continuous count" }] } },
+  { title: "Traffic Analytics", sub: "Vehicle tracking · Speed estimation", img: "/images/sol-traffic.png", tags: ["ByteTrack", "Flow Analysis", "Re-ID"], category: "Smart Cities",
+    details: { img: "/images/sol-traffic.png",
+      challenge: "Cities lack real-time visibility into vehicle flow, speed, and incidents — signal timing stays static and incidents are found late through citizen reports.",
+      solution: "We run detection plus multi-object tracking on existing intersection cameras to measure vehicle counts, speeds, and flow efficiency, and flag incidents the moment they happen.",
+      stack: ["ByteTrack", "YOLOv8", "Speed Estimation", "Flow Analysis", "Re-ID"],
+      results: [{ val: "43", label: "Vehicles tracked" }, { val: "42 km/h", label: "Avg speed" }, { val: "89%", label: "Flow efficiency" }] } },
+  { title: "Manufacturing QC", sub: "Defect detection · 1,245 inspected", img: "/images/sol-manufacturing.png", tags: ["Anomaly", "Heatmaps", "99.5%"], category: "Manufacturing",
+    details: { img: "/images/sol-manufacturing.png",
+      challenge: "Manual QC can only sample a fraction of the line, letting defects slip through and driving warranty claims and scrap costs.",
+      solution: "We install high-speed cameras and an anomaly-detection model that inspects 100% of output at line speed, with heatmap overlays that localize each defect for the operator.",
+      stack: ["Anomaly Detection", "EfficientNet", "Heatmaps", "TensorRT"],
+      results: [{ val: "1,245", label: "Units inspected" }, { val: "99.5%", label: "Pass-rate accuracy" }, { val: "6", label: "Defects caught" }] } },
+  { title: "OCR & Document AI", sub: "Data extraction · 0.42s processing", img: "/images/sol-ocr.png", tags: ["PaddleOCR", "LayoutLM", "99.3%"], category: "Operations",
+    details: { img: "/images/sol-ocr.png",
+      challenge: "Manual data entry from invoices, forms, and receipts is slow and inconsistent, bottlenecking every downstream workflow that depends on the data.",
+      solution: "A multi-stage pipeline — document classification, layout analysis, OCR, and entity extraction — turns any document into structured JSON that drops straight into your systems.",
+      stack: ["PaddleOCR", "LayoutLM", "NER", "FastAPI"],
+      results: [{ val: "12/12", label: "Fields extracted" }, { val: "99.3%", label: "Extraction confidence" }, { val: "0.42s", label: "Per-document time" }] } },
+  { title: "Retail Intelligence", sub: "Shelf analytics · Stock monitoring", img: "/images/sol-retail.png", tags: ["Planogram", "Compliance", "96.4%"], category: "Retail",
+    details: { img: "/images/sol-retail.png",
+      challenge: "Shelves go empty and planograms drift out of compliance without anyone noticing until sales drop and the day is lost.",
+      solution: "Camera-based shelf analytics continuously detect products, out-of-stocks, and planogram compliance, alerting staff before revenue is lost.",
+      stack: ["Planogram", "Detection", "Compliance", "RTSP"],
+      results: [{ val: "132", label: "Products detected" }, { val: "8", label: "Out-of-stock alerts" }, { val: "96.4%", label: "Compliance" }] } },
+  { title: "Multi-Object Tracking", sub: "67 objects · 98.1% accuracy", img: "/images/sol-tracking.png", tags: ["DeepSORT", "Re-ID", "Trajectories"], category: "Cross-Industry",
+    details: { img: "/images/sol-tracking.png",
+      challenge: "Tracking many objects across frames — and across cameras — with stable identities is hard; naive trackers lose IDs on occlusion and camera hand-offs.",
+      solution: "We combine DeepSORT/ByteTrack with appearance-based Re-ID embeddings to hold identities through occlusion and across camera boundaries, producing clean, analyzable trajectories.",
+      stack: ["DeepSORT", "Re-ID", "Trajectories", "ByteTrack"],
+      results: [{ val: "67", label: "Objects tracked" }, { val: "98.1%", label: "Tracking accuracy" }, { val: "2", label: "ID switches" }] } },
 ];
 
 export type SentinelCard = {
   name: string;
   sub: string;
   img: string;
+  industry: string;
+  details?: CaseDetail;
 };
 
 export const sentinelCards: SentinelCard[] = [
-  { name: "Object Detection", sub: "70cm Imagery · 99.1% Confidence", img: "/images/sentinel-object-detection.png" },
-  { name: "Change Detection", sub: "Sentinel-2 Multi-temporal", img: "/images/sentinel-change-detection.png" },
-  { name: "Building Damage", sub: "Post-Disaster Analysis", img: "/images/sentinel-building-damage.png" },
-  { name: "Aircraft Detection", sub: "Airport Monitoring · 64 Objects", img: "/images/sentinel-aircraft-detection.png" },
-  { name: "Road Extraction", sub: "Network Analysis · 245km", img: "/images/sentinel-road-extraction.png" },
-  { name: "Land Cover", sub: "Multi-Class Segmentation", img: "/images/sentinel-land-cover.png" },
+  { name: "Object Detection", sub: "70cm Imagery · 99.1% Confidence", img: "/images/sentinel/object-detection.png", industry: "Defense",
+    details: { img: "/images/sentinel/object-detection.png",
+      challenge: "Analysts manually scanning high-resolution satellite tiles for objects of interest is slow and doesn't scale across large areas of coverage.",
+      solution: "A detection model fine-tuned on 70cm optical imagery locates and classifies objects across full scenes, outputting georeferenced results with per-object confidence.",
+      stack: ["YOLOv8", "70cm Optical", "ONNX", "PostGIS", "GeoJSON"],
+      results: [{ val: "32", label: "Objects detected" }, { val: "24 / 8", label: "Civilian / military" }, { val: "99.1%", label: "Confidence" }] } },
+  { name: "Change Detection", sub: "Sentinel-2 Multi-temporal", img: "/images/sentinel/change-detection.png", industry: "Monitoring",
+    details: { img: "/images/sentinel/change-detection.png",
+      challenge: "Spotting what changed between two dates across a wide region — new construction, demolition, damage — is impractical to do by eye.",
+      solution: "We align multi-temporal Sentinel-2 imagery and run change-vector analysis with a Siamese segmentation model to classify every change as new, removed, or modified.",
+      stack: ["Sentinel-2", "Siamese CNN", "Change Vector Analysis", "GDAL"],
+      results: [{ val: "3", label: "Change classes" }, { val: "Before / after", label: "Multi-temporal" }, { val: "10m", label: "Resolution" }] } },
+  { name: "Building Damage", sub: "Post-Disaster Analysis", img: "/images/sentinel/building-damage.png", industry: "Disaster Response",
+    details: { img: "/images/sentinel/building-damage.png",
+      challenge: "After a disaster, responders need building-by-building damage assessment across a whole city in hours — often with cloud cover blocking optical imagery.",
+      solution: "We fuse Sentinel-1 SAR coherence (which works through cloud) with pre/post Sentinel-2 optical change detection, classifying each structure into damage severity levels via a U-Net.",
+      stack: ["U-Net", "Sentinel-1 SAR", "Sentinel-2", "Coherence Analysis", "GDAL"],
+      results: [{ val: "2,843", label: "Buildings classified" }, { val: "127", label: "Destroyed" }, { val: "5", label: "Severity levels" }] } },
+  { name: "Aircraft Detection", sub: "Airport Monitoring · 64 Objects", img: "/images/sentinel/aircraft-detection.png", industry: "Defense",
+    details: { img: "/images/sentinel/aircraft-detection.png",
+      challenge: "Monitoring aircraft counts and types across airfields from satellite imagery takes analysts days per report and doesn't scale to many sites.",
+      solution: "A detection model tiles large scenes, runs batch GPU inference, and classifies aircraft by size class, delivering georeferenced counts in minutes instead of days.",
+      stack: ["YOLOv8", "Sentinel-2", "TensorRT", "GeoJSON", "PostGIS"],
+      results: [{ val: "64", label: "Aircraft detected" }, { val: "12/28/24", label: "Large/med/small" }, { val: "98.7%", label: "Confidence" }] } },
+  { name: "Road Extraction", sub: "Network Analysis · 245km", img: "/images/sentinel/road-extraction.png", industry: "Infrastructure",
+    details: { img: "/images/sentinel/road-extraction.png",
+      challenge: "Rural regions often have no road maps at all, and traditional surveying takes months and costs hundreds of thousands.",
+      solution: "A DeepLabV3+ segmentation model extracts and classifies road segments from Sentinel-2 imagery, then vectorizes them into a connected network graph exported as shapefiles.",
+      stack: ["DeepLabV3+", "Sentinel-2", "NetworkX", "QGIS", "Shapefile"],
+      results: [{ val: "245km", label: "Roads mapped" }, { val: "142 / 103", label: "Paved / unpaved km" }, { val: "98.7%", label: "Confidence" }] } },
+  { name: "Land Cover", sub: "Multi-Class Segmentation", img: "/images/sentinel/land-cover.png", industry: "Environment",
+    details: { img: "/images/sentinel/land-cover.png",
+      challenge: "Tracking deforestation, agricultural expansion, and urban sprawl needs continuous, automated land-cover classification across huge areas.",
+      solution: "A multi-temporal Sentinel-2 pipeline with a Random Forest + CNN ensemble classifies terrain into land-cover types on a fixed revisit cycle and flags significant change.",
+      stack: ["CNN Ensemble", "Random Forest", "Sentinel-2", "NDVI", "Google Earth Engine"],
+      results: [{ val: "6", label: "Land-cover classes" }, { val: "32.4%", label: "Forest cover" }, { val: "5-day", label: "Revisit cycle" }] } },
 ];
 
 export const sentinelStats = [

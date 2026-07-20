@@ -1,8 +1,15 @@
+"use client";
+
+import { useState } from "react";
 import { sentinelCards, sentinelStats } from "@/data/site-content";
 import { CapabilityCard } from "@/components/ui/CapabilityCard";
 import { Reveal } from "@/components/ui/Reveal";
+import { DetailModal } from "@/components/ui/DetailModal";
 
 export function Sentinel() {
+  const [active, setActive] = useState<number | null>(null);
+  const activeCard = active !== null ? sentinelCards[active] : null;
+
   return (
     <div id="sentinel" className="bg-navy px-6 py-24 md:px-10">
       <Reveal delay={0.1} className="mx-auto max-w-5xl">
@@ -26,15 +33,22 @@ export function Sentinel() {
         </div>
 
         <div className="mb-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {sentinelCards.map((card) => (
-            <CapabilityCard
+          {sentinelCards.map((card, i) => (
+            <button
               key={card.name}
-              title={card.name}
-              sub={card.sub}
-              image={card.img}
-              aspect="square"
-              dark
-            />
+              type="button"
+              onClick={() => card.details && setActive(i)}
+              aria-haspopup={card.details ? "dialog" : undefined}
+              className="block w-full cursor-pointer rounded-2xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+            >
+              <CapabilityCard
+                title={card.name}
+                sub={card.sub}
+                image={card.img}
+                aspect="square"
+                dark
+              />
+            </button>
           ))}
         </div>
 
@@ -54,6 +68,14 @@ export function Sentinel() {
           ))}
         </div>
       </Reveal>
+
+      <DetailModal
+        open={active !== null}
+        title={activeCard?.name ?? ""}
+        industry={activeCard?.industry ?? ""}
+        detail={activeCard?.details}
+        onClose={() => setActive(null)}
+      />
     </div>
   );
 }
