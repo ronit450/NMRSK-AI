@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { skillGrid } from "@/data/site-content";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -9,13 +10,11 @@ export function About() {
       </div>
       <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[360px_1fr] md:gap-15">
         <div className="relative mx-auto w-full max-w-[360px] md:mx-0">
-          <div className="flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[20px] border border-cyan-400/10 bg-gradient-to-br from-navy to-navy-2">
-            <div className="p-8 text-center">
-              <div className="mx-auto mb-5 flex h-30 w-30 items-center justify-center rounded-full border-2 border-dashed border-cyan-400/15 bg-cyan-400/6">
-                <span className="font-body text-[11px] text-cyan-400/35">Photo</span>
-              </div>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] border border-cyan-400/10 bg-gradient-to-br from-navy to-navy-2">
+            <Image src="/images/founder.png" alt="Ronit Kumar, Founder & CEO" fill sizes="360px" className="object-cover" />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/90 to-transparent p-5 pt-10">
               <div className="font-heading text-[22px] font-bold text-white">Ronit Kumar</div>
-              <div className="mt-1.5 font-body text-[13px] text-white/35">Founder & CEO</div>
+              <div className="mt-1.5 font-body text-[13px] text-white/60">Founder & CEO</div>
             </div>
           </div>
           <div className="absolute -right-3 -bottom-3 rounded-xl bg-cyan-500 px-5 py-3.5 shadow-[0_8px_24px_rgba(6,182,212,0.25)]">
